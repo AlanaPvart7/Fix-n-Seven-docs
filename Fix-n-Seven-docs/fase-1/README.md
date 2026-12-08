@@ -34,6 +34,8 @@ Una aplicación web, usable desde el celular, con tres pilares:
 
 Usamos un tablero **Kanban en GitHub Projects** (Backlog → En progreso → Hecho) con **31 historias de usuario** agrupadas en **8 épicas**.
 
+📌 **[Ver el tablero con las historias en GitHub Projects](https://github.com/users/Cesg1/projects/1/views/1)**
+
 Cada historia sigue el mismo formato:
 
 - **Como** [rol] **quiero** [acción] **para** [beneficio].
@@ -56,7 +58,7 @@ Cada historia sigue el mismo formato:
 > - `POST /api/orders` · Entrada: `CreateOrderRequestDto` · Salida: `OrderSummaryResponseDto` (201)
 > - `PUT /api/orders/{id}/assign` · Entrada: `AssignTechnicianRequestDto` (204)
 
-La lista completa con criterios y contratos está en **[historias-de-usuario.md](./historias-de-usuario.md)**.
+La lista completa con criterios y contratos está en **[historias-de-usuario.md](./historias-de-usuario.md)** y en el **[tablero de GitHub Projects](https://github.com/users/Cesg1/projects/1/views/1)**.
 
 ### Las 8 épicas
 
