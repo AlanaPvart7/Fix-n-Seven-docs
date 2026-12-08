@@ -1,0 +1,185 @@
+erDiagram
+    Plans ||--o{ Enterprises : "plan"
+    EnterpriseTypes ||--o{ Enterprises : "tipo"
+    RoleEmployees ||--o{ Employees : "rol"
+    Enterprises ||--o{ Employees : "EnterpriseId"
+    Enterprises ||--o{ Customers : "EnterpriseId"
+    Enterprises ||--o{ EquipmentCategories : "EnterpriseId"
+    Enterprises ||--o{ CertificateGradeScales : "EnterpriseId"
+    Enterprises ||--o{ SubscriptionPayments : "EnterpriseId"
+    Plans ||--o{ SubscriptionPayments : "plan pagado"
+    Customers |o--o{ Equipment : "duenio"
+    EquipmentCategories ||--o{ Equipment : "categoria"
+    Equipment ||--o{ ServiceOrders : "historial"
+    Customers |o--o{ ServiceOrders : "quien lo trajo"
+    Employees |o--o{ ServiceOrders : "tecnico"
+    ServiceOrders ||--o{ ServiceItems : "lineas"
+    ServiceOrders ||--o{ Payments : "cobros"
+    Employees ||--o{ Payments : "recibio"
+    Equipment ||--o{ Certificates : "certificados"
+    ServiceOrders |o--o{ Certificates : "origen"
+    Employees ||--o{ Certificates : "tecnico"
+    Equipment ||--o{ ServiceReminders : "recordatorios"
+    Certificates ||--o{ Reports : "reportes"
+    Reports ||--o{ ReportAttachments : "pruebas"
+    CustomerAccounts ||--o{ CustomerDevices : "sus equipos"
+    Equipment ||--o{ CustomerDevices : "vinculo"
+    CustomerDevices ||--o{ CustomerDeviceFiles : "fotos y PDF"
+
+    Plans {
+        uuid Id PK
+        string Name
+        decimal MonthlyPriceUsd
+        int MaxUsers
+        int MaxMonthlyOrders
+    }
+    EnterpriseTypes {
+        uuid Id PK
+        string Code
+        string Name
+        int DefaultCertificateDays
+    }
+    RoleEmployees {
+        uuid Id PK
+        string Name
+    }
+    Enterprises {
+        uuid Id PK
+        uuid EnterpriseTypeId FK
+        uuid PlanId FK
+        string Name
+        string City
+        double Latitude
+        double Longitude
+        bool IsListed
+        string BillingMethod
+        string CardLast4
+    }
+    Employees {
+        uuid Id PK
+        uuid EnterpriseId FK
+        uuid RoleEmployeeId FK
+        string FullName
+        string Email
+        string PasswordHash
+    }
+    Customers {
+        uuid Id PK
+        uuid EnterpriseId FK
+        string FullName
+        string Phone
+        string Email
+    }
+    EquipmentCategories {
+        uuid Id PK
+        uuid EnterpriseId FK
+        string Name
+        string IdentifierLabel
+        string UsageUnit
+    }
+    Equipment {
+        uuid Id PK
+        uuid EnterpriseId FK
+        uuid CustomerId FK
+        uuid CategoryId FK
+        string Identifier
+        string Brand
+        string Model
+    }
+    ServiceOrders {
+        uuid Id PK
+        uuid EnterpriseId FK
+        uuid EquipmentId FK
+        uuid CustomerId FK
+        uuid TechnicianId FK
+        string Status
+        string ReportedIssue
+        datetime ClosedAt
+    }
+    ServiceItems {
+        uuid Id PK
+        uuid EnterpriseId FK
+        uuid ServiceOrderId FK
+        string Kind
+        int Quantity
+        decimal UnitPrice
+    }
+    Payments {
+        uuid Id PK
+        uuid EnterpriseId FK
+        uuid ServiceOrderId FK
+        uuid ReceivedByEmployeeId FK
+        decimal Amount
+        string Method
+    }
+    Certificates {
+        uuid Id PK
+        uuid EnterpriseId FK
+        uuid EquipmentId FK
+        uuid ServiceOrderId FK
+        uuid TechnicianId FK
+        string Grade
+        int Score
+        string VerificationCode
+        string OwnerCodeHash
+        datetime ExpiresAt
+    }
+    CertificateGradeScales {
+        uuid Id PK
+        uuid EnterpriseId FK
+        string Grade
+        int MinScore
+        int MaxScore
+    }
+    ServiceReminders {
+        uuid Id PK
+        uuid EnterpriseId FK
+        uuid EquipmentId FK
+        string Reason
+        date DueDate
+        int DueUsage
+    }
+    Reports {
+        uuid Id PK
+        uuid EnterpriseId FK
+        uuid CertificateId FK
+        string Reason
+        string Status
+        string TrackingCode
+    }
+    ReportAttachments {
+        uuid Id PK
+        uuid EnterpriseId FK
+        uuid ReportId FK
+        string StorageKey
+    }
+    SubscriptionPayments {
+        uuid Id PK
+        uuid EnterpriseId FK
+        uuid PlanId FK
+        date Period
+        decimal AmountUsd
+        string Method
+    }
+    CustomerAccounts {
+        uuid Id PK
+        string Email
+        string PasswordHash
+        string FullName
+        int FailedLinkAttempts
+    }
+    CustomerDevices {
+        uuid Id PK
+        uuid CustomerAccountId FK
+        uuid EquipmentId FK
+        bool ShowInPublicView
+        string Status
+        string TransferCodeHash
+    }
+    CustomerDeviceFiles {
+        uuid Id PK
+        uuid CustomerDeviceId FK
+        string FileKind
+        bool IsPublic
+        string StorageKey
+    }
