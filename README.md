@@ -12,7 +12,7 @@ Fix n' Seven es un **SaaS multiempresa** para talleres de reparación de equipos
 | 🌐 Web | https://fix-n-seven.vercel.app |
 | ⚙️ API | https://fixnseven-api.onrender.com (documentación en `/scalar/v1`) |
 | 📌 Historias (Kanban) | https://github.com/users/Cesg1/projects/1/views/1 |
-| 🎤 Presentación | [presentacion/](./presentacion/README.md) |
+| 🎤 Presentación | [Fix_n_Seven_Presentacion.pdf](./presentacion/Fix_n_Seven_Presentacion.pdf) |
 | 💻 Código | [`backend/`](https://github.com/AlanaPvart7/Fix-n-Seven/tree/main/backend) · [`frontend/`](https://github.com/AlanaPvart7/Fix-n-Seven/tree/main/frontend) · [`database/`](https://github.com/AlanaPvart7/Fix-n-Seven/tree/main/database) |
 
 ---
@@ -28,7 +28,7 @@ Este repositorio explica **cómo se construyó el proyecto, fase por fase**: qu�
 | **[Fase 3](./fase-3/README.md)** | Frontend (React 19) | SPA, rutas protegidas, estado global, interceptores de Axios, Zod y custom hooks |
 | **[Fase 4](./fase-4/README.md)** | Docker | Dockerfiles multi-stage, Nginx y `docker-compose` |
 | **[Fase 5](./fase-5/README.md)** | CI/CD y nube | GitHub Actions, Render, Vercel, Neon y cuánto cuesta |
-| **[Presentación](./presentacion/README.md)** | Exposición | Las 12 diapositivas y el PDF |
+| **[Presentación](./presentacion/Fix_n_Seven_Presentacion.pdf)** | Exposición | Las 12 diapositivas en PDF |
 | **[Cómo usar estos repositorios](./como-usar-el-repo.md)** | Git | Cómo levantar el proyecto y cómo editar esta documentación |
 
 ```mermaid
